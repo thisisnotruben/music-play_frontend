@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+    themes: cupcake --default
+}
+
+body {
+    height: 100vh;
+}
+
+#app,
+.main-container {
+    height: inherit;
+}
+
+main>*:first-child {
+    height: -webkit-fill-available;
+}
