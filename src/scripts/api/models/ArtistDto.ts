@@ -27,6 +27,12 @@ export interface ArtistDto {
     type?: string;
     /**
      * 
+     * @type {number}
+     * @memberof ArtistDto
+     */
+    id?: number;
+    /**
+     * 
      * @type {string}
      * @memberof ArtistDto
      */
@@ -37,12 +43,6 @@ export interface ArtistDto {
      * @memberof ArtistDto
      */
     image?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof ArtistDto
-     */
-    id?: number;
 }
 
 /**
@@ -63,9 +63,9 @@ export function ArtistDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     return {
         
         'type': json['type'] == null ? undefined : json['type'],
+        'id': json['id'] == null ? undefined : json['id'],
         'name': json['name'] == null ? undefined : json['name'],
         'image': json['image'] == null ? undefined : json['image'],
-        'id': json['id'] == null ? undefined : json['id'],
     };
 }
 
@@ -81,9 +81,9 @@ export function ArtistDtoToJSONTyped(value?: ArtistDto | null, ignoreDiscriminat
     return {
         
         'type': value['type'],
+        'id': value['id'],
         'name': value['name'],
         'image': value['image'],
-        'id': value['id'],
     };
 }
 

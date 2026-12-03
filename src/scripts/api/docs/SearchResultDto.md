@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `type` | string
+`id` | number
 `name` | string
 `image` | string
 
@@ -18,6 +19,7 @@ import type { SearchResultDto } from ''
 // TODO: Update the object below with actual values
 const example = {
   "type": null,
+  "id": null,
   "name": null,
   "image": null,
 } satisfies SearchResultDto

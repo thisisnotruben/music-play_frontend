@@ -7,9 +7,9 @@
 Name | Type
 ------------ | -------------
 `type` | string
+`id` | number
 `name` | string
 `image` | string
-`id` | number
 `artistId` | number
 
 ## Example
@@ -20,9 +20,9 @@ import type { AlbumDto } from ''
 // TODO: Update the object below with actual values
 const example = {
   "type": null,
+  "id": null,
   "name": null,
   "image": null,
-  "id": null,
   "artistId": null,
 } satisfies AlbumDto
 

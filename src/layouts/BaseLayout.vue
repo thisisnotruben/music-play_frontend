@@ -2,6 +2,12 @@
 import { useAuthStore } from '@/stores/auth.ts';
 import { AudioWaveform, House, Info, Keyboard, LogOut, Search, SquareUser, User } from '@lucide/vue';
 
+interface Props {
+    showHeaderWidgets?: boolean
+}
+
+const { showHeaderWidgets = true } = defineProps<Props>();
+
 const appName = import.meta.env.VITE_APP_NAME;
 const keycloakLogin = import.meta.env.VITE_KEYCLOAK_ACCOUNT_CONSOLE_URL;
 </script>
@@ -15,7 +21,7 @@ const keycloakLogin = import.meta.env.VITE_KEYCLOAK_ACCOUNT_CONSOLE_URL;
                 <h1 class="text-lg">{{ appName }}</h1>
             </div>
 
-            <div class="navbar-center gap-2">
+            <div v-if="showHeaderWidgets" class="navbar-center gap-2">
                 <button class="btn btn-circle" @click="$router.push({ name: 'home' })">
                     <House />
                 </button>
@@ -29,7 +35,7 @@ const keycloakLogin = import.meta.env.VITE_KEYCLOAK_ACCOUNT_CONSOLE_URL;
                 </button>
             </div>
 
-            <div class="navbar-end">
+            <div v-if="showHeaderWidgets" class="navbar-end">
                 <div class="dropdown dropdown-end">
                     <button tabindex="0" role="button" class="btn btn-circle">
                         <SquareUser />
@@ -64,7 +70,7 @@ const keycloakLogin = import.meta.env.VITE_KEYCLOAK_ACCOUNT_CONSOLE_URL;
             </div>
         </header>
 
-        <SearchDialog id="header_search_dialog" :only-songs="false" :can-keyboard-shortcut="true"></SearchDialog>
+        <SearchDialog v-if="showHeaderWidgets" id="header_search_dialog" :only-songs="false" :can-keyboard-shortcut="true"></SearchDialog>
 
         <main class="grow">
             <slot></slot>

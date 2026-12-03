@@ -13,7 +13,7 @@ const pass = import.meta.env.VITE_DEMO_PASS;
 </script>
 
 <template>
-    <BaseLayout>
+    <BaseLayout :show-header-widgets="false">
         <div class="flex flex-col items-center justify-center h-full">
 
             <div class="flex flex-col bg-base-300 text-base-content w-64 p-6">
@@ -28,7 +28,10 @@ const pass = import.meta.env.VITE_DEMO_PASS;
 
             <div v-if="isDemo" role="alert" class="alert alert-info m-4">
                 <Info />
-                <span>You can login with <strong>{{ user }}/{{ pass }}</strong> or create your own account.</span>
+                <p>
+                    This is a demo. Login with <strong>{{ user }}/{{ pass }}</strong>.
+                    You may or not be logged out if someone logs out.
+                </p>
             </div>
 
         </div>

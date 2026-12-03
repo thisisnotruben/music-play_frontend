@@ -27,6 +27,12 @@ export interface AlbumDto {
     type?: string;
     /**
      * 
+     * @type {number}
+     * @memberof AlbumDto
+     */
+    id?: number;
+    /**
+     * 
      * @type {string}
      * @memberof AlbumDto
      */
@@ -37,12 +43,6 @@ export interface AlbumDto {
      * @memberof AlbumDto
      */
     image?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof AlbumDto
-     */
-    id?: number;
     /**
      * 
      * @type {number}
@@ -69,9 +69,9 @@ export function AlbumDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     return {
         
         'type': json['type'] == null ? undefined : json['type'],
+        'id': json['id'] == null ? undefined : json['id'],
         'name': json['name'] == null ? undefined : json['name'],
         'image': json['image'] == null ? undefined : json['image'],
-        'id': json['id'] == null ? undefined : json['id'],
         'artistId': json['artistId'] == null ? undefined : json['artistId'],
     };
 }
@@ -88,9 +88,9 @@ export function AlbumDtoToJSONTyped(value?: AlbumDto | null, ignoreDiscriminator
     return {
         
         'type': value['type'],
+        'id': value['id'],
         'name': value['name'],
         'image': value['image'],
-        'id': value['id'],
         'artistId': value['artistId'],
     };
 }

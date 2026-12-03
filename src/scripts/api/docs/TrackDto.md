@@ -7,9 +7,9 @@
 Name | Type
 ------------ | -------------
 `type` | string
+`id` | number
 `name` | string
 `image` | string
-`id` | number
 `duration` | number
 `audio` | string
 `albumId` | number
@@ -23,9 +23,9 @@ import type { TrackDto } from ''
 // TODO: Update the object below with actual values
 const example = {
   "type": null,
+  "id": null,
   "name": null,
   "image": null,
-  "id": null,
   "duration": null,
   "audio": null,
   "albumId": null,

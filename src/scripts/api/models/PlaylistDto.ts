@@ -35,6 +35,12 @@ export interface PlaylistDto {
     type?: string;
     /**
      * 
+     * @type {number}
+     * @memberof PlaylistDto
+     */
+    id?: number;
+    /**
+     * 
      * @type {string}
      * @memberof PlaylistDto
      */
@@ -45,12 +51,6 @@ export interface PlaylistDto {
      * @memberof PlaylistDto
      */
     image?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof PlaylistDto
-     */
-    id?: number;
     /**
      * 
      * @type {Array<TrackDto>}
@@ -77,9 +77,9 @@ export function PlaylistDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean
     return {
         
         'type': json['type'] == null ? undefined : json['type'],
+        'id': json['id'] == null ? undefined : json['id'],
         'name': json['name'] == null ? undefined : json['name'],
         'image': json['image'] == null ? undefined : json['image'],
-        'id': json['id'] == null ? undefined : json['id'],
         'tracks': json['tracks'] == null ? undefined : ((json['tracks'] as Array<any>).map(TrackDtoFromJSON)),
     };
 }
@@ -96,9 +96,9 @@ export function PlaylistDtoToJSONTyped(value?: PlaylistDto | null, ignoreDiscrim
     return {
         
         'type': value['type'],
+        'id': value['id'],
         'name': value['name'],
         'image': value['image'],
-        'id': value['id'],
         'tracks': value['tracks'] == null ? undefined : ((value['tracks'] as Array<any>).map(TrackDtoToJSON)),
     };
 }

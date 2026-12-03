@@ -19,6 +19,8 @@ const emit = defineEmits({
 });
 
 function addTrackToPlaylist() {
+    console.log("ENTRY")
+    console.log(props.entry)
     playlistStore.addTrackToPlaylist({ trackId: props.entry.id!, playlistId: displayStore.selectedPlayList?.id! });
     emit('onAddTrackToPlaylist');
 }

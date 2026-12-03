@@ -27,6 +27,12 @@ export interface SearchResultDto {
     type?: string;
     /**
      * 
+     * @type {number}
+     * @memberof SearchResultDto
+     */
+    id?: number;
+    /**
+     * 
      * @type {string}
      * @memberof SearchResultDto
      */
@@ -57,6 +63,7 @@ export function SearchResultDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'type': json['type'] == null ? undefined : json['type'],
+        'id': json['id'] == null ? undefined : json['id'],
         'name': json['name'] == null ? undefined : json['name'],
         'image': json['image'] == null ? undefined : json['image'],
     };
@@ -74,6 +81,7 @@ export function SearchResultDtoToJSONTyped(value?: SearchResultDto | null, ignor
     return {
         
         'type': value['type'],
+        'id': value['id'],
         'name': value['name'],
         'image': value['image'],
     };

@@ -27,6 +27,12 @@ export interface TrackDto {
     type?: string;
     /**
      * 
+     * @type {number}
+     * @memberof TrackDto
+     */
+    id?: number;
+    /**
+     * 
      * @type {string}
      * @memberof TrackDto
      */
@@ -37,12 +43,6 @@ export interface TrackDto {
      * @memberof TrackDto
      */
     image?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof TrackDto
-     */
-    id?: number;
     /**
      * 
      * @type {number}
@@ -87,9 +87,9 @@ export function TrackDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     return {
         
         'type': json['type'] == null ? undefined : json['type'],
+        'id': json['id'] == null ? undefined : json['id'],
         'name': json['name'] == null ? undefined : json['name'],
         'image': json['image'] == null ? undefined : json['image'],
-        'id': json['id'] == null ? undefined : json['id'],
         'duration': json['duration'] == null ? undefined : json['duration'],
         'audio': json['audio'] == null ? undefined : json['audio'],
         'albumId': json['albumId'] == null ? undefined : json['albumId'],
@@ -109,9 +109,9 @@ export function TrackDtoToJSONTyped(value?: TrackDto | null, ignoreDiscriminator
     return {
         
         'type': value['type'],
+        'id': value['id'],
         'name': value['name'],
         'image': value['image'],
-        'id': value['id'],
         'duration': value['duration'],
         'audio': value['audio'],
         'albumId': value['albumId'],
