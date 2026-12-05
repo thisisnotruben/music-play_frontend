@@ -20,9 +20,9 @@ const { selectedAlbumPlaylist } = storeToRefs(displayStore);
 const tracks = ref<TrackDto[]>([]);
 const isPlaylist = ref(false);
 watch(selectedAlbumPlaylist, async a => {
-    tracks.value = a == undefined ? [] : await getTracks(a);
+    refreshTracks();
     isPlaylist.value = a?.type == TYPE_PLAYLIST;
-}, { deep: true });
+});
 
 function isTrackFromSamePlaylist(): boolean {
     return playerStore.playingTrack != undefined && selectedAlbumPlaylist != undefined
@@ -36,6 +36,10 @@ function togglePlay() {
     } else {
         playerStore.play(tracks.value.at(0)!, selectedAlbumPlaylist.value!);
     }
+}
+
+function refreshTracks() {
+    getTracks(selectedAlbumPlaylist.value!).then(trks => tracks.value = trks);
 }
 </script>
 
@@ -167,7 +171,7 @@ function togglePlay() {
 
     </dialog>
 
-    <CreateEditPlaylistDialog id="song_list_edit_playlist_dialog" type="edit"></CreateEditPlaylistDialog>
+    <CreateEditPlaylistDialog id="song_list_edit_playlist_dialog" type="edit" @on-tracks-added-removed=refreshTracks()></CreateEditPlaylistDialog>
     <SearchDialog id="song_list_add_song_dialog" :only-tracks="true" :can-keyboard-shortcut="false"></SearchDialog>
 
 </template>

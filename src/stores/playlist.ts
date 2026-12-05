@@ -48,13 +48,13 @@ export const usePlaylistStore = defineStore('playlist', () => {
 
     async function addTrackToPlaylist(requestParameters: AddTrackToPlaylistRequest) {
         await api.addTrackToPlaylist(requestParameters)
-        setPlaylists();
+        await setPlaylists();
         _refreshSelectedPlaylist();
     }
 
     async function deleteTrackFromPlaylist(requestParameters: DeleteTrackFromPlaylistRequest) {
         await api.deleteTrackFromPlaylist(requestParameters);
-        setPlaylists();
+        await setPlaylists();
         _refreshSelectedPlaylist();
     }
 
@@ -63,7 +63,6 @@ export const usePlaylistStore = defineStore('playlist', () => {
             selectedPlayList.value = playlists.value?.filter(p => p.id == selectedPlayList.value?.id).pop();
         }
         if (selectedAlbumPlaylist != undefined && selectedAlbumPlaylist.value?.type == TYPE_PLAYLIST) {
-            console.log("here")
             selectedAlbumPlaylist.value = playlists.value?.filter(p => p.id == selectedAlbumPlaylist.value?.id).pop();
         }
     }

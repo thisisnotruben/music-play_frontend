@@ -82,7 +82,7 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **404** | Track or Playlist not found |  -  |
 | **400** | Bad Request |  -  |
-| **200** | Ok |  -  |
+| **201** | Ok |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -159,7 +159,7 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **404** | User not found |  -  |
 | **400** | Bad Request |  -  |
-| **200** | Ok |  -  |
+| **201** | Ok |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -230,7 +230,7 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **404** | User or Playlist not found |  -  |
 | **400** | Bad Request |  -  |
-| **200** | Ok |  -  |
+| **204** | Ok |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -304,7 +304,7 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **404** | Track or Playlist not found |  -  |
 | **400** | Bad Request |  -  |
-| **200** | Ok |  -  |
+| **204** | Ok |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -384,7 +384,7 @@ example().catch(console.error);
 |-------------|-------------|------------------|
 | **404** | User or playlist not found |  -  |
 | **400** | Bad Request |  -  |
-| **200** | Ok |  -  |
+| **201** | Ok |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

@@ -5,15 +5,20 @@ import { CircleX, FolderPen, Save } from '@lucide/vue';
 import { storeToRefs } from 'pinia';
 import { ref, watch } from 'vue';
 
+const props = defineProps<{
+    type: 'create' | 'edit'
+    id: string
+}>();
+
+const emit = defineEmits({
+    onTracksAddedRemoved() { },
+});
+
 const playlistStore = usePlaylistStore();
 const displayStore = useDisplayStore();
 
 const { selectedPlayList } = storeToRefs(displayStore);
 
-const props = defineProps<{
-    type: 'create' | 'edit'
-    id: string
-}>();
 
 const formId = props.id.concat('-form');
 const formInputFileId = props.id.concat('-file-input');
@@ -52,11 +57,12 @@ async function getDefaultImg(path: string) {
 }
 
 async function createPlaylist() {
-    playlistStore.createPlaylist({
+    await playlistStore.createPlaylist({
         playlistName: enteredPlaylistName.value,
         file: enteringCoverImg.value ? enteredCoverImg.value.pathData : undefined,
         isLocalImage: enteredCoverImg.value.isLocal,
     });
+    emit('onTracksAddedRemoved');
 
     // TODO: add validations here then close
     eval(`document.querySelector('#${props.id}').close();`);
@@ -65,12 +71,13 @@ async function createPlaylist() {
 
 async function editPlaylist() {
     if (selectedPlayList) {
-        playlistStore.editPlaylist({
+        await playlistStore.editPlaylist({
             playlistId: selectedPlayList.value?.id!,
             newName: enteredPlaylistName.value,
             file: enteringCoverImg.value ? enteredCoverImg.value.pathData : undefined,
             isLocalImage: enteredCoverImg.value.isLocal,
         });
+        emit('onTracksAddedRemoved');
 
         // TODO: add validations here then close
         eval(`document.querySelector('#${props.id}').close();`);
