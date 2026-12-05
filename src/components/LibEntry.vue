@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PlaylistDto, TrackDto } from '@/scripts/api';
+import { capitalize } from '@/scripts/shared';
 import { useDisplayStore } from '@/stores/display';
 import { usePlaylistStore } from '@/stores/playlist';
 import { CirclePlus } from '@lucide/vue';
@@ -36,19 +37,19 @@ function display() {
 
         <figcaption v-if="isSearchResult" class="flex items-center grow">
             <div class="flex flex-col justify-between grow">
-                <strong>{{ entry.type }}</strong>
+                <strong >{{ capitalize(entry.type) }}</strong>
                 <span>{{ entry.name }}</span>
             </div>
 
             <button v-if="isSearchResultAddTrack" class="btn btn-circle btn neutral" @click=addTrackToPlaylist()>
                 <CirclePlus />
             </button>
-            <span v-else class="capitalize">{{ entry.type }}</span>
+            <span v-else class="capitalize">{{ capitalize(entry.type) }}</span>
         </figcaption>
 
         <figcaption v-else class="flex flex-col grow">
             <strong class="truncate max-w-48">{{ entry.name }}</strong>
-            <span class="capitalize">{{ entry.type }}</span>
+            <span class="capitalize">{{ capitalize(entry.type) }}</span>
         </figcaption>
 
     </figure>

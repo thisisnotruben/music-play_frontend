@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SearchDialog from '@/components/SearchDialog.vue';
 import { useAuthStore } from '@/stores/auth.ts';
 import { AudioWaveform, House, Info, Keyboard, LogOut, Search, SquareUser, User } from '@lucide/vue';
 
@@ -70,7 +71,8 @@ const keycloakLogin = import.meta.env.VITE_KEYCLOAK_ACCOUNT_CONSOLE_URL;
             </div>
         </header>
 
-        <SearchDialog v-if="showHeaderWidgets" id="header_search_dialog" :only-songs="false" :can-keyboard-shortcut="true"></SearchDialog>
+        <SearchDialog v-if="showHeaderWidgets" id="header_search_dialog" :only-tracks="false"
+            :can-keyboard-shortcut="true"></SearchDialog>
 
         <main class="grow">
             <slot></slot>

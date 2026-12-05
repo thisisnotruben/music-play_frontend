@@ -4,8 +4,8 @@ import HomeMainTabSection from '@/components/HomeMainTabSection.vue';
 import LibEntry from '@/components/LibEntry.vue';
 import SongList from '@/components/SongList.vue';
 import ToolbarLayout from '@/layouts/ToolbarLayout.vue';
-import type { AlbumDto, ArtistDto, PlaylistDto } from '@/scripts/api';
-import { TYPE_PLAYLIST, type SearchResultDto } from '@/scripts/shared';
+import type { AlbumDto, ArtistDto, PlaylistDto, SearchResultDto } from '@/scripts/api';
+import { TYPE_PLAYLIST } from '@/scripts/shared';
 import { useDisplayStore } from '@/stores/display';
 import { useExploreStore } from '@/stores/explore.ts';
 import { usePlaylistStore } from '@/stores/playlist';
@@ -27,10 +27,12 @@ const { selectedArtist, selectedAlbumPlaylist } = storeToRefs(displayStore);
 const selectArtistTab = ref(false);
 const selectAlbumPlaylistTab = ref(false);
 watch(selectedAlbumPlaylist, async a => {
-    if (a?.type == TYPE_PLAYLIST) {
-        selectedArtist.value = undefined;
-        selectAlbumPlaylistTab.value = true;
+    switch (a?.type) {
+        case TYPE_PLAYLIST:
+            selectedArtist.value = undefined;
+            break;
     }
+    selectAlbumPlaylistTab.value = a != undefined;
 });
 
 const artistAlbums = ref<SearchResultDto[]>([]);
@@ -38,12 +40,9 @@ watch(selectedArtist, async a => {
     selectArtistTab.value = a != undefined;
     artistAlbums.value = a == undefined ? []
         : await exploreStore.getAlbums({ artistId: (a as ArtistDto).id! }) as SearchResultDto[];
-    if (a) {
-        if ((selectedAlbumPlaylist.value as AlbumDto)?.artistId != a.id) {
-            selectedAlbumPlaylist.value = undefined;
-        }
-    } else {
-        selectAlbumPlaylistTab.value = false;
+
+    if (a && (selectedAlbumPlaylist.value as AlbumDto)?.artistId != a.id) {
+        selectedAlbumPlaylist.value = undefined;
     }
 });
 </script>
@@ -89,7 +88,8 @@ watch(selectedArtist, async a => {
                 </div>
 
                 <label class="tab gap-2" v-show="selectedArtist != undefined">
-                    <input type="radio" name="my_tabs_2" :checked="selectArtistTab" />
+                    <input type="radio" name="my_tabs_2" :checked="selectArtistTab"
+                        @click="selectAlbumPlaylistTab = false" />
                     <FolderOpen />
                     <span>{{ selectedArtist?.name }}</span>
                 </label>
@@ -99,7 +99,8 @@ watch(selectedArtist, async a => {
                 </div>
 
                 <label class="tab gap-2" v-show="selectedAlbumPlaylist != undefined">
-                    <input type="radio" name="my_tabs_2" :checked="selectAlbumPlaylistTab" />
+                    <input type="radio" name="my_tabs_2" :checked="selectAlbumPlaylistTab"
+                        @click="selectArtistTab = false" />
                     <EighthNotes />
                     <span>{{ selectedAlbumPlaylist?.name }}</span>
                 </label>

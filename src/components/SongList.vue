@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import CreateEditPlaylistDialog from '@/components/CreateEditPlaylistDialog.vue';
 import type { PlaylistDto, TrackDto } from '@/scripts/api/index.ts';
-import { formatPlaybackTime, getTracks, TYPE_PLAYLIST } from '@/scripts/shared.ts';
+import { capitalize, formatPlaybackTime, getTracks, TYPE_PLAYLIST } from '@/scripts/shared.ts';
 import { useDisplayStore } from '@/stores/display';
 import { usePlayerStore } from '@/stores/player';
 import { usePlaylistStore } from '@/stores/playlist.ts';
@@ -46,7 +46,7 @@ function togglePlay() {
             <div>
                 <img class="min-w-48 max-w-48"
                     :src="selectedAlbumPlaylist?.image ? selectedAlbumPlaylist.image : '/blank.png'" />
-                <span class="text-sm capitalize">{{ selectedAlbumPlaylist?.type ?? '' }}</span>
+                <span class="text-sm capitalize">{{ capitalize(selectedAlbumPlaylist?.type) }}</span>
             </div>
             <figcaption class="flex flex-col">
                 <strong class="underline underline-offset-8 text-lg mb-2">

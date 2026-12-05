@@ -60,8 +60,9 @@ function dialogVisibility(show: boolean) {
             </label>
 
             <form v-if="!onlyTracks" class="flex justify-end gap-1">
+                <input class="btn btn-base" type="checkbox" aria-label="Artist" value="artist" v-model="searchFilters" />
                 <input class="btn btn-base" type="checkbox" aria-label="Album" value="album" v-model="searchFilters" />
-                <input class="btn btn-base" type="checkbox" aria-label="Song" value="song" v-model="searchFilters" />
+                <input class="btn btn-base" type="checkbox" aria-label="Track" value="song" v-model="searchFilters" />
                 <button class="btn btn-base" type="reset" @click="searchFilters = []">
                     <X />
                 </button>

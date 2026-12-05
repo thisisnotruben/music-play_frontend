@@ -21,6 +21,15 @@ export function formatPlaybackTime(seconds: number): string {
             .concat(Math.floor(seconds % 60).toString().padStart(2, '0'));
 }
 
+export function capitalize(input?: string): string {
+    if (!input) {
+        return '';
+    }
+
+    let lower = input.toLowerCase();
+    return lower[0]!.toUpperCase().concat(lower.slice(1));
+}
+
 export const LoopType = {
     OFF: 0,
     ALL: 1,

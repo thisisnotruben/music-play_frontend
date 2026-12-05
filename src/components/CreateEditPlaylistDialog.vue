@@ -69,7 +69,7 @@ async function editPlaylist() {
             playlistId: selectedPlayList.value?.id!,
             newName: enteredPlaylistName.value,
             file: enteringCoverImg.value ? enteredCoverImg.value.pathData : undefined,
-            isLocalImage: false,
+            isLocalImage: enteredCoverImg.value.isLocal,
         });
 
         // TODO: add validations here then close
