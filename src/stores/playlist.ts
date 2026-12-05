@@ -1,10 +1,14 @@
 import { PlaylistControllerApi, type AddTrackToPlaylistRequest, type CreatePlaylistRequest, type DeletePlaylistRequest, type DeleteTrackFromPlaylistRequest, type EditPlaylistRequest, type PlaylistDto, type SearchResultDto } from '@/scripts/api';
-import { config } from '@/scripts/shared';
-import { defineStore } from 'pinia';
+import { config, TYPE_PLAYLIST } from '@/scripts/shared';
+import { defineStore, storeToRefs } from 'pinia';
 import { ref } from 'vue';
+import { useDisplayStore } from './display';
 
 
 export const usePlaylistStore = defineStore('playlist', () => {
+
+    const displayStore = useDisplayStore();
+    const { selectedPlayList, selectedAlbumPlaylist } = storeToRefs(displayStore);
 
     const api = new PlaylistControllerApi(config);
     const playlists = ref<SearchResultDto[]>();
@@ -13,7 +17,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
         await setPlaylists();
         return true;
     }
-    
+
     async function setPlaylists() {
         playlists.value = await api.getPlaylists() as SearchResultDto[];
     }
@@ -23,28 +27,45 @@ export const usePlaylistStore = defineStore('playlist', () => {
     }
 
     async function createPlaylist(requestParameters: CreatePlaylistRequest) {
-        await api.createPlaylist(requestParameters);
-        setPlaylists();
+        let temp = playlists.value;
+        temp?.push(await api.createPlaylist(requestParameters));
+        playlists.value = temp;
+        _refreshSelectedPlaylist();
     }
 
     async function editPlaylist(requestParameters: EditPlaylistRequest) {
-        await api.editPlaylist(requestParameters);
-        setPlaylists();
+        let temp = playlists.value?.filter(p => p.id != requestParameters.playlistId);
+        temp?.push(await api.editPlaylist(requestParameters));
+        playlists.value = temp;
+        _refreshSelectedPlaylist();
     }
 
     async function deletePlaylist(requestParameters: DeletePlaylistRequest) {
         await api.deletePlaylist(requestParameters);
-        setPlaylists();
+        playlists.value = playlists.value?.filter(p => p.id != requestParameters.playlistId);
+        _refreshSelectedPlaylist();
     }
 
     async function addTrackToPlaylist(requestParameters: AddTrackToPlaylistRequest) {
-        await api.addTrackToPlaylist(requestParameters);
+        await api.addTrackToPlaylist(requestParameters)
         setPlaylists();
+        _refreshSelectedPlaylist();
     }
 
     async function deleteTrackFromPlaylist(requestParameters: DeleteTrackFromPlaylistRequest) {
         await api.deleteTrackFromPlaylist(requestParameters);
         setPlaylists();
+        _refreshSelectedPlaylist();
+    }
+
+    function _refreshSelectedPlaylist() {
+        if (selectedPlayList != undefined) {
+            selectedPlayList.value = playlists.value?.filter(p => p.id == selectedPlayList.value?.id).pop();
+        }
+        if (selectedAlbumPlaylist != undefined && selectedAlbumPlaylist.value?.type == TYPE_PLAYLIST) {
+            console.log("here")
+            selectedAlbumPlaylist.value = playlists.value?.filter(p => p.id == selectedAlbumPlaylist.value?.id).pop();
+        }
     }
 
     return {

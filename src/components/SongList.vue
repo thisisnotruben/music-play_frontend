@@ -22,7 +22,7 @@ const isPlaylist = ref(false);
 watch(selectedAlbumPlaylist, async a => {
     tracks.value = a == undefined ? [] : await getTracks(a);
     isPlaylist.value = a?.type == TYPE_PLAYLIST;
-});
+}, { deep: true });
 
 function isTrackFromSamePlaylist(): boolean {
     return playerStore.playingTrack != undefined && selectedAlbumPlaylist != undefined

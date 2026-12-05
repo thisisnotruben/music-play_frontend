@@ -15,7 +15,7 @@ All URIs are relative to *http://music-play-backend-demo.rarlog.me*
 
 ## addTrackToPlaylist
 
-> addTrackToPlaylist(trackId, playlistId)
+> TrackDto addTrackToPlaylist(trackId, playlistId)
 
 Add track to playlist
 
@@ -65,7 +65,7 @@ example().catch(console.error);
 
 ### Return type
 
-`void` (Empty response body)
+[**TrackDto**](TrackDto.md)
 
 ### Authorization
 

@@ -23,6 +23,11 @@ import {
     PlaylistDtoFromJSON,
     PlaylistDtoToJSON,
 } from '../models/PlaylistDto';
+import {
+    type TrackDto,
+    TrackDtoFromJSON,
+    TrackDtoToJSON,
+} from '../models/TrackDto';
 
 export interface AddTrackToPlaylistRequest {
     trackId: number;
@@ -108,18 +113,19 @@ export class PlaylistControllerApi extends runtime.BaseAPI {
     /**
      * Add track to playlist
      */
-    async addTrackToPlaylistRaw(requestParameters: AddTrackToPlaylistRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+    async addTrackToPlaylistRaw(requestParameters: AddTrackToPlaylistRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrackDto>> {
         const requestOptions = await this.addTrackToPlaylistRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.VoidApiResponse(response);
+        return new runtime.JSONApiResponse(response, (jsonValue) => TrackDtoFromJSON(jsonValue));
     }
 
     /**
      * Add track to playlist
      */
-    async addTrackToPlaylist(requestParameters: AddTrackToPlaylistRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.addTrackToPlaylistRaw(requestParameters, initOverrides);
+    async addTrackToPlaylist(requestParameters: AddTrackToPlaylistRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrackDto> {
+        const response = await this.addTrackToPlaylistRaw(requestParameters, initOverrides);
+        return await response.value();
     }
 
     /**
