@@ -34,7 +34,15 @@ import {
     TrackDtoToJSON,
 } from '../models/TrackDto';
 
+export interface GetAlbumRequest {
+    albumId: number;
+}
+
 export interface GetAlbumsRequest {
+    artistId: number;
+}
+
+export interface GetArtistRequest {
     artistId: number;
 }
 
@@ -46,6 +54,62 @@ export interface GetTracksRequest {
  * 
  */
 export class ExploreControllerApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for getAlbum without sending the request
+     */
+    async getAlbumRequestOpts(requestParameters: GetAlbumRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['albumId'] == null) {
+            throw new runtime.RequiredError(
+                'albumId',
+                'Required parameter "albumId" was null or undefined when calling getAlbum().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['albumId'] != null) {
+            queryParameters['albumId'] = requestParameters['albumId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/explore/album`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Get album
+     */
+    async getAlbumRaw(requestParameters: GetAlbumRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AlbumDto>> {
+        const requestOptions = await this.getAlbumRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AlbumDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Get album
+     */
+    async getAlbum(requestParameters: GetAlbumRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AlbumDto> {
+        const response = await this.getAlbumRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for getAlbums without sending the request
@@ -100,6 +164,62 @@ export class ExploreControllerApi extends runtime.BaseAPI {
      */
     async getAlbums(requestParameters: GetAlbumsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AlbumDto>> {
         const response = await this.getAlbumsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getArtist without sending the request
+     */
+    async getArtistRequestOpts(requestParameters: GetArtistRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['artistId'] == null) {
+            throw new runtime.RequiredError(
+                'artistId',
+                'Required parameter "artistId" was null or undefined when calling getArtist().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['artistId'] != null) {
+            queryParameters['artistId'] = requestParameters['artistId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v1/explore/artist`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Get artist
+     */
+    async getArtistRaw(requestParameters: GetArtistRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ArtistDto>> {
+        const requestOptions = await this.getArtistRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ArtistDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Get artist
+     */
+    async getArtist(requestParameters: GetArtistRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ArtistDto> {
+        const response = await this.getArtistRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -20,6 +20,13 @@ import {
     TrackDtoToJSON,
     TrackDtoToJSONTyped,
 } from './TrackDto';
+import type { ArtistDto } from './ArtistDto';
+import {
+    ArtistDtoFromJSON,
+    ArtistDtoFromJSONTyped,
+    ArtistDtoToJSON,
+    ArtistDtoToJSONTyped,
+} from './ArtistDto';
 import type { AlbumDto } from './AlbumDto';
 import {
     AlbumDtoFromJSON,
@@ -42,6 +49,12 @@ export interface GetSearch200ResponseInner {
     type?: string;
     /**
      * 
+     * @type {number}
+     * @memberof GetSearch200ResponseInner
+     */
+    id?: number;
+    /**
+     * 
      * @type {string}
      * @memberof GetSearch200ResponseInner
      */
@@ -57,7 +70,7 @@ export interface GetSearch200ResponseInner {
      * @type {number}
      * @memberof GetSearch200ResponseInner
      */
-    id?: number;
+    artistId?: number;
     /**
      * 
      * @type {number}
@@ -82,12 +95,6 @@ export interface GetSearch200ResponseInner {
      * @memberof GetSearch200ResponseInner
      */
     albumName?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof GetSearch200ResponseInner
-     */
-    artistId?: number;
 }
 
 /**
@@ -108,14 +115,14 @@ export function GetSearch200ResponseInnerFromJSONTyped(json: any, ignoreDiscrimi
     return {
         
         'type': json['type'] == null ? undefined : json['type'],
+        'id': json['id'] == null ? undefined : json['id'],
         'name': json['name'] == null ? undefined : json['name'],
         'image': json['image'] == null ? undefined : json['image'],
-        'id': json['id'] == null ? undefined : json['id'],
+        'artistId': json['artistId'] == null ? undefined : json['artistId'],
         'duration': json['duration'] == null ? undefined : json['duration'],
         'audio': json['audio'] == null ? undefined : json['audio'],
         'albumId': json['albumId'] == null ? undefined : json['albumId'],
         'albumName': json['albumName'] == null ? undefined : json['albumName'],
-        'artistId': json['artistId'] == null ? undefined : json['artistId'],
     };
 }
 
@@ -131,14 +138,14 @@ export function GetSearch200ResponseInnerToJSONTyped(value?: GetSearch200Respons
     return {
         
         'type': value['type'],
+        'id': value['id'],
         'name': value['name'],
         'image': value['image'],
-        'id': value['id'],
+        'artistId': value['artistId'],
         'duration': value['duration'],
         'audio': value['audio'],
         'albumId': value['albumId'],
         'albumName': value['albumName'],
-        'artistId': value['artistId'],
     };
 }
 

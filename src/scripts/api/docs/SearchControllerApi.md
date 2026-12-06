@@ -10,7 +10,7 @@ All URIs are relative to *http://music-play-backend-demo.rarlog.me*
 
 ## getSearch
 
-> Array&lt;SearchResultDto&gt; getSearch(query, filter)
+> Array&lt;GetSearch200ResponseInner&gt; getSearch(query, filter)
 
 Search for artist/album/track name with filters
 
@@ -60,7 +60,7 @@ example().catch(console.error);
 
 ### Return type
 
-[**Array&lt;SearchResultDto&gt;**](SearchResultDto.md)
+[**Array&lt;GetSearch200ResponseInner&gt;**](GetSearch200ResponseInner.md)
 
 ### Authorization
 

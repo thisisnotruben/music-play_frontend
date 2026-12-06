@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { SearchResultDto } from '@/scripts/api';
+import type { GetSearch200ResponseInner } from '@/scripts/api';
 import { useDisplayStore } from '@/stores/display';
 import { Play } from '@lucide/vue';
 import { ref } from 'vue';
 
 const props = defineProps<{
-    entry: SearchResultDto
+    entry: GetSearch200ResponseInner
     skeleton: boolean
 }>();
 

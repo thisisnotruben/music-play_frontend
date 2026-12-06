@@ -1,7 +1,7 @@
 import { useAuthStore } from '@/stores/auth';
 import { useExploreStore } from '@/stores/explore';
 import { usePlaylistStore } from '@/stores/playlist';
-import { Configuration, SearchControllerApi, type AlbumDto, type GetSearchRequest, type PlaylistDto, type SearchResultDto, type TrackDto } from './api/index';
+import { Configuration, SearchControllerApi, type AlbumDto, type GetSearch200ResponseInner, type GetSearchRequest, type PlaylistDto, type TrackDto } from './api/index';
 
 export const TYPE_ARTIST = "ARTIST";
 export const TYPE_ALBUM = "ALBUM";
@@ -165,7 +165,7 @@ class SearchService {
 
     constructor(private api = new SearchControllerApi(config)) { }
 
-    async getSearch(requestParameters: GetSearchRequest): Promise<SearchResultDto[]> {
+    async getSearch(requestParameters: GetSearchRequest): Promise<GetSearch200ResponseInner[]> {
         return await this.api.getSearch(requestParameters);
     }
 }

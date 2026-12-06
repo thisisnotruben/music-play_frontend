@@ -19,10 +19,10 @@ import {
     ErrorResponseDtoToJSON,
 } from '../models/ErrorResponseDto';
 import {
-    type SearchResultDto,
-    SearchResultDtoFromJSON,
-    SearchResultDtoToJSON,
-} from '../models/SearchResultDto';
+    type GetSearch200ResponseInner,
+    GetSearch200ResponseInnerFromJSON,
+    GetSearch200ResponseInnerToJSON,
+} from '../models/GetSearch200ResponseInner';
 
 export interface GetSearchRequest {
     query: string;
@@ -79,17 +79,17 @@ export class SearchControllerApi extends runtime.BaseAPI {
     /**
      * Search for artist/album/track name with filters
      */
-    async getSearchRaw(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<SearchResultDto>>> {
+    async getSearchRaw(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<GetSearch200ResponseInner>>> {
         const requestOptions = await this.getSearchRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(SearchResultDtoFromJSON));
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(GetSearch200ResponseInnerFromJSON));
     }
 
     /**
      * Search for artist/album/track name with filters
      */
-    async getSearch(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<SearchResultDto>> {
+    async getSearch(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<GetSearch200ResponseInner>> {
         const response = await this.getSearchRaw(requestParameters, initOverrides);
         return await response.value();
     }

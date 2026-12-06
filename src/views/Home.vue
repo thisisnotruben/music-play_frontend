@@ -4,7 +4,7 @@ import HomeMainTabSection from '@/components/HomeMainTabSection.vue';
 import LibEntry from '@/components/LibEntry.vue';
 import SongList from '@/components/SongList.vue';
 import ToolbarLayout from '@/layouts/ToolbarLayout.vue';
-import type { AlbumDto, ArtistDto, PlaylistDto, SearchResultDto } from '@/scripts/api';
+import type { AlbumDto, ArtistDto, GetSearch200ResponseInner, PlaylistDto } from '@/scripts/api';
 import { TYPE_PLAYLIST } from '@/scripts/shared';
 import { useDisplayStore } from '@/stores/display';
 import { useExploreStore } from '@/stores/explore.ts';
@@ -35,11 +35,11 @@ watch(selectedAlbumPlaylist, async a => {
     selectAlbumPlaylistTab.value = a != undefined;
 });
 
-const artistAlbums = ref<SearchResultDto[]>([]);
+const artistAlbums = ref<GetSearch200ResponseInner[]>([]);
 watch(selectedArtist, async a => {
     selectArtistTab.value = a != undefined;
     artistAlbums.value = a == undefined ? []
-        : await exploreStore.getAlbums({ artistId: (a as ArtistDto).id! }) as SearchResultDto[];
+        : await exploreStore.getAlbums({ artistId: (a as ArtistDto).id! }) as GetSearch200ResponseInner[];
 
     if (a && (selectedAlbumPlaylist.value as AlbumDto)?.artistId != a.id) {
         selectedAlbumPlaylist.value = undefined;

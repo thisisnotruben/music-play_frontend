@@ -1,4 +1,4 @@
-import { PlaylistControllerApi, type AddTrackToPlaylistRequest, type CreatePlaylistRequest, type DeletePlaylistRequest, type DeleteTrackFromPlaylistRequest, type EditPlaylistRequest, type PlaylistDto, type SearchResultDto } from '@/scripts/api';
+import { PlaylistControllerApi, type AddTrackToPlaylistRequest, type CreatePlaylistRequest, type DeletePlaylistRequest, type DeleteTrackFromPlaylistRequest, type EditPlaylistRequest, type GetSearch200ResponseInner, type PlaylistDto } from '@/scripts/api';
 import { config, TYPE_PLAYLIST } from '@/scripts/shared';
 import { defineStore, storeToRefs } from 'pinia';
 import { ref } from 'vue';
@@ -11,7 +11,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
     const { selectedPlayList, selectedAlbumPlaylist } = storeToRefs(displayStore);
 
     const api = new PlaylistControllerApi(config);
-    const playlists = ref<SearchResultDto[]>();
+    const playlists = ref<GetSearch200ResponseInner[]>();
 
     async function init(): Promise<boolean> {
         await setPlaylists();
@@ -19,7 +19,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
     }
 
     async function setPlaylists() {
-        playlists.value = await api.getPlaylists() as SearchResultDto[];
+        playlists.value = await api.getPlaylists() as GetSearch200ResponseInner[];
     }
 
     function getPlaylistById(playlistId: number): PlaylistDto {

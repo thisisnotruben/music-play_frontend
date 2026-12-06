@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { SearchResultDto } from '@/scripts/api/index.ts';
+import type { GetSearch200ResponseInner } from '@/scripts/api/index.ts';
 import LibCard from './LibCard.vue';
 
 const props = defineProps<{
     header: string;
     title: string;
-    entries: SearchResultDto[];
+    entries: GetSearch200ResponseInner[];
 }>();
 </script>
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SearchResultDto } from '@/scripts/api/index.ts';
+import type { GetSearch200ResponseInner } from '@/scripts/api/index.ts';
 import { searchService } from '@/scripts/shared.ts';
 import { Search, X } from '@lucide/vue';
 import { useKeyModifier, useMagicKeys, watchDebounced } from '@vueuse/core';
@@ -14,7 +14,7 @@ const props = defineProps<{
 
 const searchText = ref('');
 const searchFilters = ref<string[]>([]);
-const searchResults = ref<SearchResultDto[]>([]);
+const searchResults = ref<GetSearch200ResponseInner[]>([]);
 async function search() {
     searchResults.value = await searchService.getSearch(
         { query: searchText.value, filter: props.onlyTracks ? ['track'] : searchFilters.value });

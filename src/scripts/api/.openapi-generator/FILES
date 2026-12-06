@@ -1,3 +1,4 @@
+.openapi-generator-ignore
 apis/ExploreControllerApi.ts
 apis/PlaylistControllerApi.ts
 apis/SearchControllerApi.ts
@@ -6,17 +7,17 @@ docs/AlbumDto.md
 docs/ArtistDto.md
 docs/ErrorResponseDto.md
 docs/ExploreControllerApi.md
+docs/GetSearch200ResponseInner.md
 docs/PlaylistControllerApi.md
 docs/PlaylistDto.md
 docs/SearchControllerApi.md
-docs/SearchResultDto.md
 docs/TrackDto.md
 index.ts
 models/AlbumDto.ts
 models/ArtistDto.ts
 models/ErrorResponseDto.ts
+models/GetSearch200ResponseInner.ts
 models/PlaylistDto.ts
-models/SearchResultDto.ts
 models/TrackDto.ts
 models/index.ts
 runtime.ts

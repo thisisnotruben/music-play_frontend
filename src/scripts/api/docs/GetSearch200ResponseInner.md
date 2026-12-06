@@ -7,14 +7,14 @@
 Name | Type
 ------------ | -------------
 `type` | string
+`id` | number
 `name` | string
 `image` | string
-`id` | number
+`artistId` | number
 `duration` | number
 `audio` | string
 `albumId` | number
 `albumName` | string
-`artistId` | number
 
 ## Example
 
@@ -24,14 +24,14 @@ import type { GetSearch200ResponseInner } from ''
 // TODO: Update the object below with actual values
 const example = {
   "type": null,
+  "id": null,
   "name": null,
   "image": null,
-  "id": null,
+  "artistId": null,
   "duration": null,
   "audio": null,
   "albumId": null,
   "albumName": null,
-  "artistId": null,
 } satisfies GetSearch200ResponseInner
 
 console.log(example)
