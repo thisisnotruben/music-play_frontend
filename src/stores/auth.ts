@@ -1,4 +1,6 @@
+import { AccountControllerApi } from '@/scripts/api';
 import keycloak from '@/scripts/keycloak';
+import { config } from '@/scripts/shared';
 import type { KeycloakProfile, KeycloakTokenParsed } from 'keycloak-js';
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
@@ -67,6 +69,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     function logout(viewPath: string = '/'): void {
+        new AccountControllerApi(config).logout();
         keycloak.logout({
             redirectUri: window.location.origin.concat(viewPath),
         }).then(() => keycloak.clearToken());

@@ -1,8 +1,9 @@
-.openapi-generator-ignore
+apis/AccountControllerApi.ts
 apis/ExploreControllerApi.ts
 apis/PlaylistControllerApi.ts
 apis/SearchControllerApi.ts
 apis/index.ts
+docs/AccountControllerApi.md
 docs/AlbumDto.md
 docs/ArtistDto.md
 docs/ErrorResponseDto.md
